@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Online Test - School Activities</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f2f2;
+margin:0;
+padding:0;
+}
+
+#box{
+width:1000px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+}
+
+.section{
+text-align:left;
+margin-bottom:20px;
+line-height:1.6;
+}
+
+.q{
+margin-top:25px;
+padding:15px;
+border-top:1px solid #ddd;
+}
+
+.option{
+display:block;
+margin:6px 0;
+}
+
+button{
+display:block;
+margin:30px auto;
+padding:12px 25px;
+font-size:16px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+
+<h2>Case Study: School Activities</h2>
+
+<div class="section">
+<b>Directions:</b> Study the given information carefully to answer the questions.
+</div>
+
+<div class="section">
+<b>I.</b> A co-education school has 4000 students. The ratio of boys to girls is 3 : 2. All the students are involved in five different activities: Gardening, Debate, Extempore, Quiz and Dance.
+<br><br>
+
+<b>II.</b> 16% of the boys and 28% of the girls are in Extempore and Gardening respectively. One-fifth of the boys are in Dance. The ratio of girls to boys in Extempore is 2 : 3.
+<br><br>
+
+<b>III.</b> 25% of the total students are in Debate competition. Girls in Dance are 60% of the boys in the same activity. 22% of the girls are in Quiz. The remaining girls are in Debate. 18% of the boys are in Gardening and the remaining boys are in Quiz.
+</div>
+
+<form id="quizForm">
+
+<div class="q">
+<p><b>1.</b> Which activity has the maximum number of boys?</p>
+<label class="option"><input type="radio" name="q1" value="Debate"> Debate</label>
+<label class="option"><input type="radio" name="q1" value="Extempore"> Extempore</label>
+<label class="option"><input type="radio" name="q1" value="Dance"> Dance</label>
+<label class="option"><input type="radio" name="q1" value="Quiz"> Quiz</label>
+<label class="option"><input type="radio" name="q1" value="Gardening"> Gardening</label>
+</div>
+
+<div class="q">
+<p><b>2.</b> What is the number of girls in Debate competition?</p>
+<label class="option"><input type="radio" name="q2" value="288"> 288</label>
+<label class="option"><input type="radio" name="q2" value="256"> 256</label>
+<label class="option"><input type="radio" name="q2" value="384"> 384</label>
+<label class="option"><input type="radio" name="q2" value="448"> 448</label>
+<label class="option"><input type="radio" name="q2" value="None"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>3.</b> The number of boys in Dance forms what percent of the number of girls in the same activity?</p>
+<label class="option"><input type="radio" name="q3" value="160%"> 160%</label>
+<label class="option"><input type="radio" name="q3" value="156%"> 156%</label>
+<label class="option"><input type="radio" name="q3" value="96%"> 96%</label>
+<label class="option"><input type="radio" name="q3" value="166%"> 166%</label>
+<label class="option"><input type="radio" name="q3" value="None"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>4.</b> The number of girls in Quiz forms what percent of total students?</p>
+<label class="option"><input type="radio" name="q4" value="8.6%"> 8.6%</label>
+<label class="option"><input type="radio" name="q4" value="9.8%"> 9.8%</label>
+<label class="option"><input type="radio" name="q4" value="8.8%"> 8.8%</label>
+<label class="option"><input type="radio" name="q4" value="4.4%"> 4.4%</label>
+<label class="option"><input type="radio" name="q4" value="None"> None of these</label>
+</div>
+
+<div class="q">
+<p><b>5.</b> What is the total number of boys in Extempore and Debate together?</p>
+<label class="option"><input type="radio" name="q5" value="512"> 512</label>
+<label class="option"><input type="radio" name="q5" value="744"> 744</label>
+<label class="option"><input type="radio" name="q5" value="1128"> 1128</label>
+<label class="option"><input type="radio" name="q5" value="1200"> 1200</label>
+<label class="option"><input type="radio" name="q5" value="792"> 792</label>
+</div>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+// CORRECT ANSWERS
+const answers={
+q1:"Quiz",
+q2:"None",
+q3:"166%",
+q4:"4.4%",
+q5:"744"
+};
+
+function submitQuiz(){
+let score=0;
+for(let q in answers){
+let val=document.querySelector(`input[name=${q}]:checked`);
+if(val && val.value===answers[q]) score++;
+}
+document.body.innerHTML=
+`<h2 style="text-align:center;margin-top:50px;">Test Submitted</h2>
+<h3 style="text-align:center;">Your Score: ${score}/5</h3>`;
+}
+
+</script>
+
+</body>
+</html>
